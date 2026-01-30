@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+* {
+    font-family: 'Tajawal', sans-serif;
+}
+
+:root {
+    --primary: #00674F; /* Le vert demandé */
+    --primary-dark: #004d3b;
+    --secondary: #f8f9fa;
+    --text: #333;
+    --danger: #dc3545;
+    --border-radius: 12px;
+}
+
+body {
+    background-color: #f0f4f3;
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    direction: rtl; /* Important pour l'arabe */
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-top: 10px solid var(--primary);
+}
+
+/* --- STYLES DES ICONES --- */
+/* Alignement vertical et espacement pour toutes les icônes Remix */
+i[class^="ri-"] {
+    vertical-align: middle;
+    margin-left: 5px; /* Espace entre l'icône et le texte arabe */
+}
+
+h1, h2 { color: var(--primary); margin-bottom: 1.5rem; text-align: center; }
+h3 { color: var(--primary); margin: 0; margin-bottom: 1.5rem;}
+/* Icônes des titres */
+h3 i { font-size: 1.4em; position: relative; top: -2px; }
+
+/* Sections */
+.section {
+    background: #fff;
+    padding: 25px;
+    border: 1px solid #eef0f2;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+/* Inputs */
+label { display: block; margin-top: 15px; font-weight: 600; color: #555; margin-bottom: 5px; }
+input[type="text"], input[type="date"], input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(0, 103, 79, 0.1); }
+
+/* Boutons */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+.btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+.btn-add {
+    background: white;
+    color: var(--primary);
+    border: 2px dashed var(--primary);
+    width: auto;
+    padding: 10px 30px;
+    margin: 0 auto;
+    display: flex; /* Pour aligner l'icône */
+    align-items: center;
+}
+.btn-add:hover { background: #e6f0ed; }
+.btn-add i { font-size: 1.2em; }
+
+/* Liste des joueurs ajoutés (Cartes) */
+#players_visual_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.player-card-display {
+    background: #fff;
+    border-right: 4px solid var(--primary);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-info strong { font-size: 1.1em; color: var(--primary); display: block; }
+.player-info span { font-size: 0.9em; color: #777; display: flex; align-items: center;}
+.player-info span i { color: var(--primary); font-size: 1em; margin-left: 5px; }
+
+.btn-edit {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #f39c12;
+    font-size: 1.4rem;
+    padding: 5px;
+    transition: 0.2s;
+    display: flex; align-items: center;
+}
+.btn-edit i { margin: 0; } /* Pas de marge pour l'icône seule */
+.btn-edit:hover { color: #d35400; transform: scale(1.1); }
+
+/* --- MODAL STYLES --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+.modal-overlay.active { opacity: 1; visibility: visible; }
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    transform: translateY(20px);
+    transition: 0.3s;
+}
+.modal-overlay.active .modal-content { transform: translateY(0); }
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+.modal-header h3 { margin: 0; color: var(--text); }
+.btn-close-modal { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #999; display: flex; align-items: center; }
+.btn-close-modal i { margin: 0; }
+
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.btn-save { background: var(--primary); flex: 1; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;}
+.btn-cancel { background: #ddd; color: #333; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;}
+
+/* Helpers et Icônes d'état */
+.hidden { display: none !important; }
+.alert { color: var(--danger); font-size: 0.9em; margin-top: 8px; font-weight: bold; display: flex; align-items: center; }
+.alert i { font-size: 1.2em; margin-left: 5px; }
+
+/* Couleurs spécifiques pour les icônes de documents */
+.doc-label-minor i { color: var(--danger); }
+.doc-label-adult i { color: var(--primary); }
+
+/* Style pour le nouveau logo */
+.form-logo {
+    display: block; /* Permet d'utiliser margin: auto pour centrer */
+    margin: 0 auto 20px auto; /* Centre horizontalement, et ajoute 20px d'espace en bas */
+    max-width: 120px; /* Taille maximale pour ne pas qu'il soit trop gros. Ajustez si besoin. */
+    height: auto; /* Garde les proportions de l'image */
+}
